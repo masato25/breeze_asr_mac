@@ -1,0 +1,34 @@
+[project]
+name = "breeze-asr-mac"
+version = "1.0.0"
+description = "MediaTek Breeze-ASR-25 Voice-to-Text Assistant for macOS with Global Hotkey, Auto-Paste & LaunchAgent Autostart"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=1.0.0",
+    "fastapi>=0.110.0",
+    "huggingface-hub>=0.23.0",
+    "mlx>=0.15.0",
+    "mlx-whisper>=0.4.0",
+    "numpy>=1.24.0",
+    "pynput>=1.7.6",
+    "pyobjc-core>=10.0",
+    "pyobjc-framework-AVFoundation>=10.0",
+    "pyobjc-framework-Cocoa>=10.0",
+    "pyobjc-framework-Quartz>=10.0",
+    "python-multipart>=0.0.9",
+    "rumps>=0.4.0",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+    "torch>=2.2.0",
+    "torchaudio>=2.2.0",
+    "transformers>=4.40.0",
+    "uvicorn>=0.29.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
