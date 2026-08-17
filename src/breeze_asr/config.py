@@ -23,6 +23,7 @@ DEFAULT_CONFIG = {
     "sample_rate": 16000,
     "api_port": 8765,
     "enable_api_server": True,
+    "show_floating_button": True,
 }
 
 

@@ -65,6 +65,12 @@ class BreezeMenuBarApp(rumps.App):
             callback=self.on_toggle_sound,
         )
 
+        # Floating button toggle
+        self.item_floating_button = rumps.MenuItem(
+            "🔴 顯示手動錄音浮動按鈕",
+            callback=self.on_toggle_floating_button,
+        )
+
         # Autostart item
         self.item_autostart = rumps.MenuItem(
             "🚀 開機時自動啟動",
@@ -90,6 +96,7 @@ class BreezeMenuBarApp(rumps.App):
             self.menu_mode,
             None,  # Separator
             self.item_sound,
+            self.item_floating_button,
             self.item_autostart,
             None,  # Separator
             self.item_status,
@@ -169,6 +176,7 @@ class BreezeMenuBarApp(rumps.App):
         self.item_silence_18.state = abs(timeout - 1.8) < 0.1
 
         self.item_sound.state = cfg.get("play_sound_cues", True)
+        self.item_floating_button.state = cfg.get("show_floating_button", True)
         self.item_autostart.state = LaunchAgentManager.is_installed()
 
         if self.controller and self.controller.engine and self.controller.engine.is_loaded:
@@ -248,6 +256,17 @@ class BreezeMenuBarApp(rumps.App):
         cfg = load_config()
         new_val = not cfg.get("play_sound_cues", True)
         update_config_key("play_sound_cues", new_val)
+        self.refresh_menu_states()
+
+    def on_toggle_floating_button(self, _):
+        cfg = load_config()
+        new_val = not cfg.get("show_floating_button", True)
+        update_config_key("show_floating_button", new_val)
+        if self.controller and hasattr(self.controller, "floating_button") and self.controller.floating_button:
+            if new_val:
+                self.controller.floating_button.show()
+            else:
+                self.controller.floating_button.hide()
         self.refresh_menu_states()
 
     def on_toggle_autostart(self, _):

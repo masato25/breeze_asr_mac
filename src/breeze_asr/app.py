@@ -97,6 +97,8 @@ class BreezeAppController:
         logger.info("VAD: User started speaking.")
         if self.menubar_app:
             self.menubar_app.title = "🔴 說話中…"
+        if hasattr(self, "floating_button") and self.floating_button:
+            self.floating_button.update_speaking_state()
 
     def _on_vad_speech_end(self, speech_audio: np.ndarray):
         """Triggered automatically when silence timeout is detected after speech."""
@@ -175,6 +177,8 @@ class BreezeAppController:
                     self.menubar_app.item_record.title = "⏹️ 結束錄音"
                 else:
                     self.menubar_app.update_recording_state(True)
+            if hasattr(self, "floating_button") and self.floating_button:
+                self.floating_button.update_recording_state(True)
             logger.info(f"Microphone listening... (Action: {self.current_action})")
         except Exception as e:
             logger.error(f"Failed to start recording: {e}")
@@ -184,6 +188,9 @@ class BreezeAppController:
         if self.menubar_app:
             self.menubar_app.update_recording_state(False)
             self.menubar_app.update_transcribing_state()
+        if hasattr(self, "floating_button") and self.floating_button:
+            self.floating_button.update_recording_state(False)
+            self.floating_button.update_transcribing_state()
 
         def _worker():
             audio_data = self.recorder.stop()
@@ -197,11 +204,15 @@ class BreezeAppController:
             self._is_processing = False
             if self.menubar_app:
                 self.menubar_app.update_recording_state(False)
+            if hasattr(self, "floating_button") and self.floating_button:
+                self.floating_button.update_recording_state(False)
             return
 
         self._is_processing = True
         if self.menubar_app:
             self.menubar_app.update_transcribing_state()
+        if hasattr(self, "floating_button") and self.floating_button:
+            self.floating_button.update_transcribing_state()
 
         def _worker():
             try:
@@ -242,6 +253,8 @@ class BreezeAppController:
                         self.menubar_app.title = "🎙️ 全自動感應中…"
                     else:
                         self.menubar_app.update_recording_state(False)
+                if hasattr(self, "floating_button") and self.floating_button:
+                    self.floating_button.update_recording_state(self.recorder.is_recording)
 
         threading.Thread(target=_worker, daemon=True).start()
 
@@ -253,11 +266,16 @@ class BreezeAppController:
                 self.recorder.start()
             if self.menubar_app:
                 self.menubar_app.title = "🎙️ 全自動感應中…"
+            if hasattr(self, "floating_button") and self.floating_button:
+                self.floating_button.update_recording_state(True)
         else:
             if mode != "hands_free" and self.recorder.is_recording and not self._is_processing:
                 self.recorder.stop()
             if self.menubar_app:
                 self.menubar_app.update_recording_state(False)
+        
+        if hasattr(self, "floating_button") and self.floating_button:
+            self.floating_button.refresh()
 
     def set_output_action(self, action: str):
         """Sets default output action: 'paste_at_cursor' or 'copy_only'."""
@@ -280,6 +298,18 @@ class BreezeAppController:
         cfg = load_config()
         if cfg.get("vad_mode") == "hands_free":
             self.recorder.start()
+
+        # Initialize the floating manual record button
+        try:
+            from .floating_button import FloatingButtonWindow
+            self.floating_button = FloatingButtonWindow(self)
+            if not cfg.get("show_floating_button", True):
+                self.floating_button.hide()
+            elif cfg.get("vad_mode") == "hands_free":
+                self.floating_button.update_recording_state(True)
+        except Exception as e:
+            logger.error(f"Failed to initialize floating button: {e}")
+            self.floating_button = None
 
         # Run MenuBar App on the main thread (required for macOS UI)
         self.menubar_app = BreezeMenuBarApp(self)
