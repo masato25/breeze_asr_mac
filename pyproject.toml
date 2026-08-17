@@ -4,6 +4,16 @@ version = "1.0.0"
 description = "MediaTek Breeze-ASR-25 Voice-to-Text Assistant for macOS with Global Hotkey, Auto-Paste & LaunchAgent Autostart"
 readme = "README.md"
 requires-python = ">=3.10"
+authors = [{ name = "masato25", email = "help0999@gmail.com" }]
+license = { text = "MIT" }
+keywords = ["asr", "speech-to-text", "breeze", "macOS", "apple-silicon", "taiwanese-mandarin"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "License :: OSI Approved :: MIT License"
+]
 dependencies = [
     "accelerate>=1.0.0",
     "fastapi>=0.110.0",
@@ -24,6 +34,13 @@ dependencies = [
     "torchaudio>=2.2.0",
     "transformers>=4.40.0",
     "uvicorn>=0.29.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "httpx>=0.27.0"
 ]
 
 [build-system]
