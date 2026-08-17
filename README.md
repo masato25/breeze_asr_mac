@@ -114,20 +114,21 @@ cd ~/Dev/experiment/breeze_asr_mac
 ```text
 breeze_asr_mac/
 ├── README.md               # 專案總覽與使用手冊
-├── app.py                  # 主程式與生命週期協調器
-├── autostart.py            # macOS LaunchAgent 開機自動啟動管理
-├── config.py               # 設定檔讀寫模組 (~/.config/breeze_asr/config.json)
-├── engine.py               # 100% 本機 Breeze-ASR-25 Metal GPU 推論核心
-├── recorder.py             # 麥克風音訊錄製與多裝置切換
-├── vad.py                  # 智慧語音感應偵測器 (Voice Activity Detection)
-├── hotkey.py               # 全域雙快捷鍵監聽管理器
-├── injector.py             # 剪貼簿注入與游標處鍵盤事件模擬
-├── menu_bar.py             # macOS Menu Bar 選單列介面
-├── server.py               # FastAPI 本機 HTTP API 伺服器 (Port 8765)
-├── cli.py                  # 終端機即時語音轉寫與除錯工具
-├── breeze.sh               # 統一服務管理腳本
-├── setup.sh                # 一鍵安裝腳本
+├── breeze.sh               # 統一服務管理腳本 (啟動、停止、狀態、日誌等)
+├── setup.sh                # 一鍵安裝與環境建立腳本
 ├── pyproject.toml          # Python 專案套件依賴宣告
+├── src/breeze_asr/
+│   ├── app.py              # 主程式與生命週期協調器
+│   ├── autostart.py        # macOS LaunchAgent 開機自動常駐管理
+│   ├── config.py           # 設定檔讀寫模組 (~/.config/breeze_asr/config.json)
+│   ├── engine.py           # 100% 本機 Breeze-ASR-25 Metal GPU (MPS) 推論核心
+│   ├── recorder.py         # 麥克風音訊錄製與多裝置切換
+│   ├── vad.py              # 智慧語音感應偵測器 (Voice Activity Detection)
+│   ├── hotkey.py           # 全域雙快捷鍵監聽管理器
+│   ├── injector.py         # 剪貼簿注入與游標處鍵盤事件模擬
+│   ├── menu_bar.py         # macOS Menu Bar 選單列介面
+│   ├── server.py           # FastAPI 本機 HTTP API 伺服器 (Port 8765)
+│   └── cli.py              # 終端機即時語音轉寫與除錯工具
 └── docs/                   # 詳細技術與設定文件
     ├── ARCHITECTURE.md     # 核心系統架構說明
     ├── CONFIGURATION.md    # 設定參數與調優指南
