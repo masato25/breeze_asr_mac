@@ -15,7 +15,7 @@ DEFAULT_CONFIG = {
     "hotkey_paste": "<alt>+<shift>+space",  # 游標處直接輸入快捷鍵
     "hotkey_copy": "<alt>+<shift>+c",  # 純複製到剪貼簿快捷鍵
     "hotkey_mode": "toggle",  # toggle or push_to_talk
-    "vad_mode": "smart_stop",  # smart_stop (按鍵開始+自動靜音結束), hands_free (全自動感應), manual (手動切換)
+    "vad_mode": "smart_stop",  # smart_stop (按鍵開始 + 自動靜音結束), hands_free (全自動感應), manual (手動切換)
     "vad_silence_timeout": 1.2,  # 靜音停頓秒數判定結束
     "vad_energy_threshold": 0.012,  # 說話音量判定門檻
     "vad_min_speech_duration": 0.4,  # 最小有效說話長度

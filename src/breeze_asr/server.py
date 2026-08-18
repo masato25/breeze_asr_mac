@@ -17,7 +17,7 @@ app.add_middleware(
 )
 
 # Reference to the shared controller (set on app startup)
-app_controller = None
+app_controller: Any = None
 
 
 class TranscribeResponse(BaseModel):

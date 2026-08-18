@@ -117,8 +117,8 @@ class TextInjector:
             return TextInjector.paste_into_active_app(text)
 
     @staticmethod
-    def play_sound(sound_name: str = "Tink") -> None:
-        """Plays a system sound (e.g., Tink, Pop, Hero, Funk)."""
+    def play_sound(sound_name: str = "Pop") -> None:
+        """Plays a system sound (e.g., Pop, Ping, Plop, Tweet, Bleep, Bonk)."""
         sound_path = f"/System/Library/Sounds/{sound_name}.aiff"
         if os.path.exists(sound_path):
             try:
