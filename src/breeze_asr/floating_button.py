@@ -1,6 +1,6 @@
 import objc
 from AppKit import (
-    NSWindow, NSWindowStyleMaskBorderless, NSFloatingWindowLevel,
+    NSWindow, NSPanel, NSWindowStyleMaskBorderless, NSWindowStyleMaskNonactivatingPanel, NSFloatingWindowLevel,
     NSBackingStoreBuffered, NSColor, NSView, NSBezierPath, NSMakeRect,
     NSString, NSFont, NSForegroundColorAttributeName, NSFontAttributeName
 )
@@ -12,6 +12,9 @@ class FloatingButtonView(NSView):
             self.controller = None
             self.is_pressed = False
         return self
+        
+    def acceptsFirstResponder(self):
+        return False
 
     def setController_(self, controller):
         self.controller = controller
@@ -91,6 +94,13 @@ class FloatingButtonView(NSView):
         self.custom_text = text
         self.performSelectorOnMainThread_withObject_waitUntilDone_("setNeedsDisplay:", True, False)
 
+class FloatingPanel(NSPanel):
+    def canBecomeKeyWindow(self):
+        return False
+    
+    def canBecomeMainWindow(self):
+        return False
+
 class FloatingButtonWindow:
     def __init__(self, app_controller):
         self.app_controller = app_controller
@@ -99,9 +109,10 @@ class FloatingButtonWindow:
     def setup_window(self):
         # Position it at bottom right or arbitrary
         rect = NSMakeRect(100, 100, 110, 44)
-        self.win = NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
+        style_mask = NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
+        self.win = FloatingPanel.alloc().initWithContentRect_styleMask_backing_defer_(
             rect,
-            NSWindowStyleMaskBorderless,
+            style_mask,
             NSBackingStoreBuffered,
             False
         )
