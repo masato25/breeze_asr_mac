@@ -96,9 +96,7 @@ class VoiceActivityDetector:
             if silence_duration >= self.silence_timeout_s:
                 # Silence timeout reached! Speech ended.
                 total_duration = now - self._speech_start_time
-                logger.info(
-                    f"VAD: Speech ended after {total_duration:.2f}s (Silence: {silence_duration:.2f}s)"
-                )
+                logger.info(f"VAD: Speech ended after {total_duration:.2f}s (Silence: {silence_duration:.2f}s)")
                 self.is_speaking = False
 
                 if total_duration >= self.min_speech_duration_s and self._speech_frames:

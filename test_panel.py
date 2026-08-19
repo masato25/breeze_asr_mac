@@ -1,4 +1,4 @@
-import objc
-from AppKit import NSPanel, NSWindowStyleMaskBorderless, NSWindowStyleMaskNonactivatingPanel
+from AppKit import NSPanel, NSWindowStyleMaskNonactivatingPanel
+
 print("NSPanel:", NSPanel)
 print("NSWindowStyleMaskNonactivatingPanel:", NSWindowStyleMaskNonactivatingPanel)

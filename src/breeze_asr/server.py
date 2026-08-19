@@ -52,6 +52,7 @@ async def transcribe_audio(
     try:
         audio_bytes = await file.read()
         import time
+
         t0 = time.time()
         text = app_controller.engine.transcribe(audio_bytes, mode=mode)
         elapsed = time.time() - t0

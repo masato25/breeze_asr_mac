@@ -1,9 +1,20 @@
 import objc
 from AppKit import (
-    NSWindow, NSPanel, NSWindowStyleMaskBorderless, NSWindowStyleMaskNonactivatingPanel, NSFloatingWindowLevel,
-    NSBackingStoreBuffered, NSColor, NSView, NSBezierPath, NSMakeRect,
-    NSString, NSFont, NSForegroundColorAttributeName, NSFontAttributeName
+    NSBackingStoreBuffered,
+    NSBezierPath,
+    NSColor,
+    NSFloatingWindowLevel,
+    NSFont,
+    NSFontAttributeName,
+    NSForegroundColorAttributeName,
+    NSMakeRect,
+    NSPanel,
+    NSString,
+    NSView,
+    NSWindowStyleMaskBorderless,
+    NSWindowStyleMaskNonactivatingPanel,
 )
+
 
 class FloatingButtonView(NSView):
     def initWithFrame_(self, frame):
@@ -12,7 +23,7 @@ class FloatingButtonView(NSView):
             self.controller = None
             self.is_pressed = False
         return self
-        
+
     def acceptsFirstResponder(self):
         return False
 
@@ -21,6 +32,7 @@ class FloatingButtonView(NSView):
 
     def drawRect_(self, rect):
         from .config import load_config
+
         cfg = load_config()
         mode = cfg.get("vad_mode", "smart_stop")
 
@@ -40,7 +52,7 @@ class FloatingButtonView(NSView):
             NSColor.colorWithCalibratedRed_green_blue_alpha_(0.6, 0.0, 0.0, 1.0).set()
         else:
             NSColor.colorWithCalibratedRed_green_blue_alpha_(1.0, 0.2, 0.2, 0.9).set()
-        
+
         buttonPath = NSBezierPath.bezierPathWithOvalInRect_(buttonRect)
         buttonPath.fill()
 
@@ -51,16 +63,16 @@ class FloatingButtonView(NSView):
             text = "全自動感應"
         else:
             text = "智慧錄音"
-            
-        if hasattr(self, 'custom_text') and self.custom_text:
+
+        if hasattr(self, "custom_text") and self.custom_text:
             text = self.custom_text
-            
+
         ns_text = NSString.stringWithString_(text)
         attrs = {
-            NSFontAttributeName: NSFont.systemFontOfSize_weight_(13, 0.2), # 0.2 is medium weight roughly
-            NSForegroundColorAttributeName: NSColor.whiteColor()
+            NSFontAttributeName: NSFont.systemFontOfSize_weight_(13, 0.2),  # 0.2 is medium weight roughly
+            NSForegroundColorAttributeName: NSColor.whiteColor(),
         }
-        
+
         textRect = NSMakeRect(42, 13, 90, 20)
         ns_text.drawInRect_withAttributes_(textRect, attrs)
 
@@ -69,6 +81,7 @@ class FloatingButtonView(NSView):
         self.setNeedsDisplay_(True)
         if self.controller:
             from .config import load_config
+
             cfg = load_config()
             mode = cfg.get("vad_mode", "smart_stop")
             if mode == "manual":
@@ -81,6 +94,7 @@ class FloatingButtonView(NSView):
         self.setNeedsDisplay_(True)
         if self.controller:
             from .config import load_config
+
             cfg = load_config()
             mode = cfg.get("vad_mode", "smart_stop")
             if mode == "manual":
@@ -94,12 +108,14 @@ class FloatingButtonView(NSView):
         self.custom_text = text
         self.performSelectorOnMainThread_withObject_waitUntilDone_("setNeedsDisplay:", True, False)
 
+
 class FloatingPanel(NSPanel):
     def canBecomeKeyWindow(self):
         return False
-    
+
     def canBecomeMainWindow(self):
         return False
+
 
 class FloatingButtonWindow:
     def __init__(self, app_controller):
@@ -111,21 +127,18 @@ class FloatingButtonWindow:
         rect = NSMakeRect(100, 100, 110, 44)
         style_mask = NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
         self.win = FloatingPanel.alloc().initWithContentRect_styleMask_backing_defer_(
-            rect,
-            style_mask,
-            NSBackingStoreBuffered,
-            False
+            rect, style_mask, NSBackingStoreBuffered, False
         )
         self.win.setLevel_(NSFloatingWindowLevel)
         self.win.setBackgroundColor_(NSColor.clearColor())
         self.win.setOpaque_(False)
         self.win.setHasShadow_(True)
         self.win.setMovableByWindowBackground_(True)
-        
+
         self.view = FloatingButtonView.alloc().initWithFrame_(rect)
         self.view.setController_(self.app_controller)
         self.win.setContentView_(self.view)
-        
+
         self.win.makeKeyAndOrderFront_(None)
 
     def show(self):
@@ -135,10 +148,11 @@ class FloatingButtonWindow:
         self.win.orderOut_(None)
 
     def update_recording_state(self, is_recording: bool):
-        if hasattr(self, 'view') and self.view:
+        if hasattr(self, "view") and self.view:
             self.view.setRecordingState_(is_recording)
             if is_recording:
                 from .config import load_config
+
                 cfg = load_config()
                 vad_mode = cfg.get("vad_mode", "smart_stop")
                 if vad_mode == "smart_stop":
@@ -151,13 +165,13 @@ class FloatingButtonWindow:
                 self.view.setCustomText_(None)
 
     def update_transcribing_state(self):
-        if hasattr(self, 'view') and self.view:
+        if hasattr(self, "view") and self.view:
             self.view.setCustomText_("辨識中...")
 
     def update_speaking_state(self):
-        if hasattr(self, 'view') and self.view:
+        if hasattr(self, "view") and self.view:
             self.view.setCustomText_("說話中...")
 
     def refresh(self):
-        if hasattr(self, 'view') and self.view:
+        if hasattr(self, "view") and self.view:
             self.view.performSelectorOnMainThread_withObject_waitUntilDone_("setNeedsDisplay:", True, False)

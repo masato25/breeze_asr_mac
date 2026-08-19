@@ -115,7 +115,7 @@ def cmd_record(args):
             print("=" * 50)
             print(f"\033[1;37m{text}\033[0m")
             print("=" * 50)
-            print(f"⏱️ 本機 GPU 推論耗時: {elapsed:.2f} 秒 (音訊長度: {len(audio_data)/16000:.2f}s)\n")
+            print(f"⏱️ 本機 GPU 推論耗時: {elapsed:.2f} 秒 (音訊長度: {len(audio_data) / 16000:.2f}s)\n")
 
             if args.copy or args.paste:
                 TextInjector.copy_to_clipboard(text)

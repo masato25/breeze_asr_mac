@@ -104,7 +104,7 @@ class BreezeAppController:
         """Triggered automatically when silence timeout is detected after speech."""
         cfg = load_config()
         vad_mode = cfg.get("vad_mode", "smart_stop")
-        logger.info(f"VAD: Silence detected! Auto-processing {len(speech_audio)/16000:.2f}s speech segment.")
+        logger.info(f"VAD: Silence detected! Auto-processing {len(speech_audio) / 16000:.2f}s speech segment.")
 
         def _worker():
             if vad_mode == "smart_stop":
@@ -115,6 +115,7 @@ class BreezeAppController:
 
     def start_background_init(self):
         """Asynchronously loads the Breeze-ASR-25 model so the app starts immediately."""
+
         def _load():
             try:
                 self.engine.load_model()
@@ -216,7 +217,7 @@ class BreezeAppController:
 
         def _worker():
             try:
-                logger.info(f"Transcribing {len(audio_data)/16000:.2f}s of audio with Breeze-ASR-25...")
+                logger.info(f"Transcribing {len(audio_data) / 16000:.2f}s of audio with Breeze-ASR-25...")
                 cfg = load_config()
                 mode = cfg.get("output_mode", "clean")
 
@@ -273,7 +274,7 @@ class BreezeAppController:
                 self.recorder.stop()
             if self.menubar_app:
                 self.menubar_app.update_recording_state(False)
-        
+
         if hasattr(self, "floating_button") and self.floating_button:
             self.floating_button.refresh()
 
@@ -302,6 +303,7 @@ class BreezeAppController:
         # Initialize the floating manual record button
         try:
             from .floating_button import FloatingButtonWindow
+
             self.floating_button = FloatingButtonWindow(self)
             if not cfg.get("show_floating_button", True):
                 self.floating_button.hide()

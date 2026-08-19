@@ -130,6 +130,7 @@ class BreezeASREngine:
         # Resample to 16000Hz if needed
         if sample_rate != 16000:
             import scipy.signal
+
             num_samples = int(len(audio_arr) * 16000 / sample_rate)
             audio_arr = scipy.signal.resample(audio_arr, num_samples)
             sample_rate = 16000

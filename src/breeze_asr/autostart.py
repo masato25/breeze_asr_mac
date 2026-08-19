@@ -123,7 +123,7 @@ class LaunchAgentManager:
             return True, "Unloaded successfully"
 
         fallback_cmd = ["launchctl", "unload", str(PLIST_PATH)]
-        res_fb = subprocess.run(fallback_cmd, capture_output=True, text=True)
+        subprocess.run(fallback_cmd, capture_output=True, text=True)
         return True, "Unload finished"
 
     @classmethod

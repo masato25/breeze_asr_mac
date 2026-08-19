@@ -55,14 +55,16 @@ class AudioRecorder:
         input_devs = []
         for i, dev in enumerate(devices):
             if dev["max_input_channels"] > 0:
-                input_devs.append({
-                    "index": i,
-                    "name": dev["name"],
-                    "hostapi": dev["hostapi"],
-                    "channels": dev["max_input_channels"],
-                    "default_samplerate": dev["default_samplerate"],
-                    "is_default": (i == default_in),
-                })
+                input_devs.append(
+                    {
+                        "index": i,
+                        "name": dev["name"],
+                        "hostapi": dev["hostapi"],
+                        "channels": dev["max_input_channels"],
+                        "default_samplerate": dev["default_samplerate"],
+                        "is_default": (i == default_in),
+                    }
+                )
         return input_devs
 
     @classmethod

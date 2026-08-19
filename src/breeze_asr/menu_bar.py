@@ -41,16 +41,24 @@ class BreezeMenuBarApp(rumps.App):
 
         # VAD Mode Submenu
         self.menu_vad = rumps.MenuItem("🎯 語音感應偵測 (VAD)")
-        self.item_vad_smart = rumps.MenuItem("💡 智慧停頓偵測 (按鍵開始，講完自動轉寫)", callback=lambda _: self.set_vad_mode("smart_stop"))
-        self.item_vad_handsfree = rumps.MenuItem("🎙️ 全自動免按鍵 (開口直接感應，說完自動打字)", callback=lambda _: self.set_vad_mode("hands_free"))
-        self.item_vad_manual = rumps.MenuItem("✋ 手動切換模式 (按一下開始，再按一下結束)", callback=lambda _: self.set_vad_mode("manual"))
+        self.item_vad_smart = rumps.MenuItem(
+            "💡 智慧停頓偵測 (按鍵開始，講完自動轉寫)", callback=lambda _: self.set_vad_mode("smart_stop")
+        )
+        self.item_vad_handsfree = rumps.MenuItem(
+            "🎙️ 全自動免按鍵 (開口直接感應，說完自動打字)", callback=lambda _: self.set_vad_mode("hands_free")
+        )
+        self.item_vad_manual = rumps.MenuItem(
+            "✋ 手動切換模式 (按一下開始，再按一下結束)", callback=lambda _: self.set_vad_mode("manual")
+        )
         self.menu_vad.update([self.item_vad_smart, self.item_vad_handsfree, self.item_vad_manual])
 
         # Silence Timeout Submenu
         self.menu_silence = rumps.MenuItem("⏱️ 停頓判定時間")
         self.item_silence_08 = rumps.MenuItem("0.8 秒 (俐落快打)", callback=lambda _: self.set_silence_timeout(0.8))
         self.item_silence_12 = rumps.MenuItem("1.2 秒 (標準自然推薦)", callback=lambda _: self.set_silence_timeout(1.2))
-        self.item_silence_18 = rumps.MenuItem("1.8 秒 (允許沉思長停頓)", callback=lambda _: self.set_silence_timeout(1.8))
+        self.item_silence_18 = rumps.MenuItem(
+            "1.8 秒 (允許沉思長停頓)", callback=lambda _: self.set_silence_timeout(1.8)
+        )
         self.menu_silence.update([self.item_silence_08, self.item_silence_12, self.item_silence_18])
 
         # Text Formatting Mode Submenu
@@ -113,7 +121,7 @@ class BreezeMenuBarApp(rumps.App):
 
         items = []
         item_def = rumps.MenuItem("🌐 系統預設麥克風 (System Default)", callback=lambda _: self.select_device(None))
-        item_def.state = (current_dev is None or current_dev == "")
+        item_def.state = current_dev is None or current_dev == ""
         items.append(item_def)
         items.append(None)
 
@@ -123,7 +131,7 @@ class BreezeMenuBarApp(rumps.App):
                 f"🎙️ {dev_name}",
                 callback=lambda _, name=dev_name: self.select_device(name),
             )
-            item.state = (current_dev == dev_name)
+            item.state = current_dev == dev_name
             items.append(item)
 
         items.append(None)
@@ -155,8 +163,8 @@ class BreezeMenuBarApp(rumps.App):
 
         # Output action
         action = cfg.get("output_action", "paste_at_cursor")
-        self.item_action_paste.state = (action == "paste_at_cursor")
-        self.item_action_copy.state = (action == "copy_only")
+        self.item_action_paste.state = action == "paste_at_cursor"
+        self.item_action_copy.state = action == "copy_only"
 
         # Text format mode
         mode = cfg.get("output_mode", "clean")

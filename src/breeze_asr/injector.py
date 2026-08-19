@@ -8,6 +8,7 @@ logger = logging.getLogger("breeze_asr.injector")
 try:
     import AppKit
     import Quartz
+
     HAS_PYOBJC = True
 except ImportError:
     HAS_PYOBJC = False
@@ -22,6 +23,7 @@ class TextInjector:
         if HAS_PYOBJC:
             try:
                 from ApplicationServices import AXIsProcessTrusted
+
                 return AXIsProcessTrusted()
             except Exception:
                 pass
@@ -34,6 +36,7 @@ class TextInjector:
         """
         try:
             import AVFoundation
+
             return int(AVFoundation.AVCaptureDevice.authorizationStatusForMediaType_(AVFoundation.AVMediaTypeAudio))
         except Exception:
             return 3
@@ -41,7 +44,9 @@ class TextInjector:
     @staticmethod
     def open_microphone_settings() -> None:
         """Opens macOS Privacy & Security > Microphone settings panel."""
-        subprocess.run(["open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"], check=False)
+        subprocess.run(
+            ["open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone"], check=False
+        )
 
     @staticmethod
     def copy_to_clipboard(text: str) -> bool:
