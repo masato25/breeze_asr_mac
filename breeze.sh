@@ -30,8 +30,27 @@ case "$1" in
             shift
         done
         # 確保並更新 LaunchAgent 設定檔與啟動常駐服務
-        "$PYTHON" -m breeze_asr.app --autostart-install
-        echo "✅ Breeze ASR 已啟動！請檢查右上角 Menu Bar 圖示。"
+        if ! "$PYTHON" -m breeze_asr.app --autostart-install; then
+            echo "❌ Breeze ASR 啟動設定失敗！"
+            exit 1
+        fi
+        
+        echo "⏳ 正在檢查服務狀態..."
+        # Wait up to 5 seconds for the process to appear
+        for i in {1..5}; do
+            PID=$(pgrep -f "breeze_asr.app" | head -n 1 || true)
+            if [ -n "$PID" ]; then
+                break
+            fi
+            sleep 1
+        done
+
+        if [ -n "$PID" ]; then
+            echo "✅ Breeze ASR 已成功啟動！(PID: $PID) 請檢查右上角 Menu Bar 圖示。"
+        else
+            echo "❌ Breeze ASR 啟動失敗！服務可能發生崩潰，請執行 './breeze.sh logs' 查看錯誤原因。"
+            exit 1
+        fi
         ;;
 
     stop)

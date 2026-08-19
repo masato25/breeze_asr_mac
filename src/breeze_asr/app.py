@@ -338,6 +338,8 @@ def main():
     if args.autostart_install:
         success, msg = LaunchAgentManager.install()
         print(f"[{'SUCCESS' if success else 'FAILED'}] {msg}")
+        if not success:
+            sys.exit(1)
         return
 
     if args.autostart_uninstall:
